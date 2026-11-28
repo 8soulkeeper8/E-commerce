@@ -1,1 +1,1 @@
-# ethernet-magazine_mac
+# ethernet-magazine mac-style
