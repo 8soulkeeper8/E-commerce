@@ -1,126 +1,96 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ru">
 <head>
-    <meta charset="UTF-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="style.css">
-    <title>Redan Store</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Redan Store — коллекция патчей для тех, кто любит выделяться.">
+  <title>Redan Store — патчи с характером</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-head">
+        <a href="#home" class="brand" aria-label="Redan Store — на главную">
+          <img src="logors.svg" alt="">
+          <span class="brand-copy"><strong>Redan Store</strong><small>magazine patches</small></span>
+        </a>
+        <button class="icon-button sidebar-toggle" id="sidebarToggle" aria-label="Свернуть меню" aria-expanded="true">
+          <ion-icon name="chevron-back-outline"></ion-icon>
+        </button>
+      </div>
 
-    <nav class="sidebar close">
-        <header>
-            <div class="image-text">
-                <span class="image">
-                    <img src="logors.svg" alt="logo">
-                </span>
+      <nav class="main-nav" aria-label="Основная навигация">
+        <a class="nav-link active" href="#home" data-view="home"><ion-icon name="grid-outline"></ion-icon><span>Витрина</span></a>
+        <a class="nav-link" href="#catalog" data-view="catalog"><ion-icon name="pricetags-outline"></ion-icon><span>Каталог</span></a>
+        <a class="nav-link" href="#favorites" data-view="favorites"><ion-icon name="heart-outline"></ion-icon><span>Избранное</span><b class="nav-count" id="favoriteCount">0</b></a>
+        <a class="nav-link" href="#cart" data-view="cart"><ion-icon name="bag-handle-outline"></ion-icon><span>Корзина</span><b class="nav-count" id="cartCount">0</b></a>
+      </nav>
 
-                <div class="text header-text">
-                    <span class="name">Redan Store</span>
-                    <span class="profession">Magazine patches</span>
-                </div>
-            </div>
-
-            <ion-icon name="chevron-forward-outline" class="toggle"></ion-icon>
-        </header>
-
-        <div class="menu-bar">
-            <div class="menu">
-                <li class="search-box">
-                    <a href="#">
-                        <ion-icon name="home-outline" class="icon"></ion-icon>
-                        <span class="text nav-text">Home</span>
-                        </a>
-                </li>
-                <ul class="menu-links">
-                    <li class="nav-link">
-                        <a href="#">
-                            <ion-icon name="person-outline" class="icon"></ion-icon>
-                            <span class="text nav-text">Profile</span>
-                        </a>
-                    </li>
-                    <li class="nav-link">
-                        <a href="#">
-                            <ion-icon name="airplane-outline" class="icon"></ion-icon>
-                            <span class="text nav-text">Orders</span>
-                        </a>
-                    </li>
-                    <li class="nav-link">
-                        <a href="#">
-                            <ion-icon name="heart-outline" class="icon"></ion-icon>
-                            <span class="text nav-text">Favourites</span>
-                        </a>
-                    </li>
-                    <li class="nav-link">
-                        <a href="#">
-                            <ion-icon name="cart-outline" class="icon"></ion-icon>
-                            <span class="text nav-text">Shopping Cart</span>
-                        </a>
-                    </li>
-                    <li class="nav-link">
-                        <a href="#">
-                            <ion-icon name="information-outline" class="icon"></ion-icon>
-                            <span class="text nav-text">//////////</span>
-                        </a>
-                    </li>
-                </ul>
-            </div>
-            <div class="bottom-content">
-                <li class="">
-                    <a href="#">
-                        <ion-icon name="power-outline" class="icon"></ion-icon>
-                        <span class="text nav-text">Logout</span>
-                    </a>
-                </li>
-
-                <li class="mode">
-                    <div class="moon-sun">
-                        <ion-icon name="moon-outline" class="icon moon"></ion-icon>
-                        <ion-icon name="sunny-outline" class="icon sun"></ion-icon>
-                    </div>
-                    <span class="mode-text text">Dark Mode</span>
-
-                    <div class="toggle-switch">
-                        <span class="switch"></span>
-                    </div>
-                </li>
-
-            </div>
+      <div class="sidebar-bottom">
+        <div class="theme-row">
+          <ion-icon name="moon-outline" class="theme-icon"></ion-icon>
+          <span class="theme-label">Тёмная тема</span>
+          <button class="theme-switch" id="themeSwitch" aria-label="Переключить тему" aria-pressed="false"><span></span></button>
         </div>
-    </nav>
+        <p class="sidebar-note">Патчи для вещей<br>с собственной историей.</p>
+      </div>
+    </aside>
 
-    <script>
-        const body = document.querySelector('body'),
-      sidebar = body.querySelector('nav'),
-      toggle = body.querySelector(".toggle"),
-      searchBtn = body.querySelector(".search-box"),
-      modeSwitch = body.querySelector(".toggle-switch"),
-      modeText = body.querySelector(".mode-text");
+    <main class="main-content" id="home">
+      <header class="topbar">
+        <button class="icon-button mobile-menu" id="mobileMenu" aria-label="Открыть меню"><ion-icon name="menu-outline"></ion-icon></button>
+        <div class="breadcrumb"><span>Redan Store</span><ion-icon name="chevron-forward-outline"></ion-icon><strong id="pageLabel">Витрина</strong></div>
+        <button class="cart-shortcut" data-view="cart"><ion-icon name="bag-handle-outline"></ion-icon><span>Корзина</span><b id="topCartCount">0</b></button>
+      </header>
 
+      <section class="view active-view" id="homeView" data-section="home">
+        <div class="hero">
+          <div class="hero-copy">
+            <p class="eyebrow">коллекция 01 / 2024</p>
+            <h1>Носи то,<br><em>что чувствуешь.</em></h1>
+            <p class="hero-text">Вышитые патчи для курток, рюкзаков и всего, что хочется сделать своим.</p>
+            <button class="primary-button" data-view="catalog">Смотреть коллекцию <ion-icon name="arrow-forward-outline"></ion-icon></button>
+          </div>
+          <div class="hero-art" aria-label="Декоративная композиция с патчами">
+            <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
+            <div class="patch patch-sun">stay<br>curious</div>
+            <div class="patch patch-eye">◉</div>
+            <div class="patch patch-star">✦</div>
+            <span class="art-label">made to<br>be yours</span>
+          </div>
+        </div>
 
-toggle.addEventListener("click" , () =>{
-    sidebar.classList.toggle("close");
-})
+        <div class="section-heading"><div><p class="eyebrow">отобрано для вас</p><h2>Популярные патчи</h2></div><button class="text-button" data-view="catalog">Весь каталог <ion-icon name="arrow-forward-outline"></ion-icon></button></div>
+        <div class="product-grid featured-grid" id="featuredProducts"></div>
 
-searchBtn.addEventListener("click" , () =>{
-    sidebar.classList.remove("close");
-})
+        <div class="manifesto"><span class="manifesto-mark">RS</span><p>Маленькие детали<br><strong>делают большую разницу.</strong></p><span class="manifesto-line"></span><span class="manifesto-caption">redan / 2024</span></div>
+      </section>
 
-modeSwitch.addEventListener("click" , () =>{
-    body.classList.toggle("dark");
-    
-    if(body.classList.contains("dark")){
-        modeText.innerText = "Light mode";
-    }else{
-        modeText.innerText = "Dark mode";
-        
-    }
-});
-    </script>
+      <section class="view" id="catalogView" data-section="catalog" hidden>
+        <div class="page-intro"><div><p class="eyebrow">найди свой знак</p><h1>Каталог</h1></div><p>Коллекция вышитых патчей, созданных, чтобы добавить характер любимым вещам.</p></div>
+        <div class="catalog-toolbar"><div class="category-tabs" role="tablist"><button class="category-tab active" data-category="all">Все</button><button class="category-tab" data-category="mood">Настроение</button><button class="category-tab" data-category="nature">Природа</button><button class="category-tab" data-category="symbols">Символы</button></div><label class="search-field"><ion-icon name="search-outline"></ion-icon><input id="searchInput" name="patch-search" type="search" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="Найти свой патч" aria-label="Поиск патча"></label></div>
+        <div class="product-grid" id="catalogProducts"></div><p class="empty-state" id="catalogEmpty" hidden>Патч не найден. Попробуйте другой запрос.</p>
+      </section>
 
+      <section class="view" id="favoritesView" data-section="favorites" hidden>
+        <div class="page-intro"><div><p class="eyebrow">сохранённое</p><h1>Избранное</h1></div><p>Ваши любимые знаки — в одном месте.</p></div><div class="product-grid" id="favoriteProducts"></div><div class="empty-state" id="favoriteEmpty">Здесь пока пусто.<br><button class="text-button" data-view="catalog">Перейти в каталог <ion-icon name="arrow-forward-outline"></ion-icon></button></div>
+      </section>
 
-    <script type="module" src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.esm.js"></script>
-<script nomodule src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.js"></script>
+      <section class="view" id="cartView" data-section="cart" hidden>
+        <div class="page-intro"><div><p class="eyebrow">ваш выбор</p><h1>Корзина</h1></div><p id="cartSubtitle">Проверьте заказ перед оформлением.</p></div><div class="cart-layout"><div class="cart-items" id="cartItems"></div><aside class="order-summary" id="orderSummary"></aside></div>
+      </section>
+    </main>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"><ion-icon name="checkmark-circle-outline"></ion-icon><span></span></div>
+  <div class="modal-backdrop" id="checkoutModal" hidden><div class="checkout-modal" role="dialog" aria-modal="true" aria-labelledby="checkoutTitle"><button class="modal-close" id="modalClose" aria-label="Закрыть"><ion-icon name="close-outline"></ion-icon></button><p class="eyebrow">почти готово</p><h2 id="checkoutTitle">Оформление заказа</h2><p class="modal-lead">Демо-режим: форма никуда не отправляет данные.</p><form id="checkoutForm"><label>Имя<input name="name" required placeholder="Как к вам обращаться?"></label><label>Email<input name="email" type="email" required placeholder="you@example.com"></label><label>Комментарий<textarea name="comment" rows="3" placeholder="Например, удобный пункт выдачи"></textarea></label><button class="primary-button" type="submit">Подтвердить заказ <ion-icon name="arrow-forward-outline"></ion-icon></button></form></div></div>
+
+  <script type="module" src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.esm.js"></script>
+  <script nomodule src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.js"></script>
+  <script src="script.js"></script>
 </body>
 </html>
